@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#121212">
+<meta name="robots" content="noindex">
+<meta name="description" content="You don't owe anyone a yes. An interactive school awareness project.">
+<meta property="og:title" content="Empty Seat">
+<meta property="og:description" content="You don't owe anyone a yes. What would you say?">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23e3c65a'/%3E%3Cg fill='none' stroke='%232a2611' stroke-width='2' stroke-linejoin='round'%3E%3Crect x='11' y='6' width='10' height='9' rx='1'/%3E%3Crect x='9' y='16' width='14' height='3' rx='1'/%3E%3Cpath d='M10.5 19l-1 7M21.5 19l1 7'/%3E%3C/g%3E%3C/svg%3E">
+<title>Empty Seat</title>
+<meta name="claude:search" content="A mobile awareness experience about saying no to 'just this once'. Each screen shows one line of pressure and three replies to choose from; choosing yes or maybe shows a random statistic over a grid of chairs, then a chance to practise saying no. Dark interface with a yellow accent. Similar to an interactive refusal-skills quiz.">
+<style>
+:root{color-scheme:dark;--bg:#121212;--card:#1c1c1c;--line:#2e2e2e;--box:#232323;--ink:#f4f4f2;--mut:#a3a3a0;--y:#e3c65a}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:17px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+main{max-width:480px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px 18px 22px;min-height:calc(100svh - 80px)}
+header{display:flex;gap:14px;align-items:center;padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:22px}
+.av{flex:none;width:52px;height:52px;border-radius:50%;background:var(--y);display:grid;place-items:center;color:#2a2611}
+.av svg{width:26px;height:26px}
+h1{font-size:21px;line-height:1.15;margin:0}
+.sub{color:var(--mut);font-size:15px;margin:2px 0 0}
+#view>*{animation:in .4s ease both}
+.step{display:flex;gap:6px;margin:0 0 18px}
+.step i{flex:1;height:4px;border-radius:2px;background:#333}
+.step i.on{background:var(--y)}
+.quote{font-size:30px;line-height:1.15;font-weight:700;margin:0 0 26px;letter-spacing:-.01em}
+.ask{font-size:14px;color:var(--mut);margin:0 0 12px}
+.opts{display:grid;gap:12px}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.opt{min-height:54px;width:100%;background:transparent;border:1px solid #5a5a57;border-radius:999px;padding:12px 18px;font-weight:500}
+.opt:active{background:#2a2a2a}
+.btn{min-height:54px;width:100%;border:0;border-radius:999px;background:#f2f2f0;color:#151515;font-weight:500;padding:12px 18px}
+.btn:disabled{background:#2a2a2a;color:#6a6a67;cursor:default}
+.link{display:block;margin:12px auto 0;background:none;border:0;min-height:44px;padding:8px 16px;font-weight:500}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--y);outline-offset:3px}
+.stat{background:var(--box);border-radius:18px;padding:22px 18px 18px;text-align:center}
+.seats{display:grid;grid-template-columns:repeat(var(--c),minmax(0,1fr));gap:10px 6px;max-width:var(--w);margin:0 auto 22px;color:#6f6f6c}
+.seats svg{width:100%;height:auto;display:block;opacity:0;animation:in .3s ease both}
+.seats .hi{color:var(--y)}
+.seats .fill rect{fill:var(--y)}
+.big{font-size:44px;line-height:1.05;font-weight:700;color:var(--y);margin:0 0 10px;letter-spacing:-.01em}
+.stat p{margin:0 0 6px}
+.stat hr{border:0;border-top:1px solid #444;margin:18px 6px}
+.k1{font-size:22px;font-weight:700;margin:0 0 8px}
+.k2{font-size:22px;font-weight:700;color:var(--y);margin:0 0 14px}
+.src{font-size:13px;color:var(--mut);text-align:left}
+.lead{margin:18px 0 16px}
+h2{font-size:26px;line-height:1.15;margin:0 0 8px}
+.hint{color:var(--mut);margin:0 0 14px}
+.radios{display:grid;gap:4px;margin-bottom:16px}
+.radios label{display:flex;gap:14px;align-items:center;min-height:48px;cursor:pointer}
+.radios input{appearance:none;flex:none;width:28px;height:28px;border:1.5px solid #6a6a67;border-radius:50%;margin:0;display:grid;place-items:center}
+.radios input:checked{border-color:var(--y)}
+.radios input:checked::after{content:"";width:14px;height:14px;border-radius:50%;background:var(--y)}
+textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:#151515;border:1px solid #4a4a47;border-radius:14px;padding:12px 14px;resize:none;margin:0 0 6px}
+.warn{color:var(--y);font-size:15px;min-height:1.4em;margin:0 0 10px}
+.tips{list-style:none;padding:0;margin:20px 0;display:grid;gap:10px}
+.tips li{background:var(--box);border-radius:14px;padding:12px 16px}
+.tips b{display:block;color:var(--y);font-weight:600}
+.help{border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:0 0 16px}
+.help h3{font-size:17px;margin:0 0 6px}
+.help p{margin:0 0 4px;color:var(--mut);font-size:15px}
+.help a{color:var(--y);font-weight:600}
+.foot{color:#7b7b78;font-size:13px;text-align:center;margin:14px 8px 0}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important}}
+</style>
+</head>
+<body>
+<main>
+  <section class="card">
+    <header>
+      <div class="av" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="8.5" cy="8" r="3.2"/><circle cx="16" cy="8" r="3.2"/><path d="M3 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5M13.5 14.3c.8-.2 1.6-.3 2.5-.3 3 0 5 2 5 5"/></svg></div>
+      <div><h1 id="title">Friday Night</h1><p class="sub" id="sub">Interactive simulation</p></div>
+    </header>
+    <div id="view" aria-live="polite"></div>
+  </section>
+  <p class="foot">Empty Seat — a school awareness project. Nothing you choose is saved or sent anywhere.</p>
+</main>
+<script>
+{
+// ================= CONTENT (edit text here) =================
+
+// Five scenarios, one per poster. Poster QR codes open ?s=1 … ?s=5.
+// Each scenario has three rounds; every "no" leads to the next, slightly stronger push.
+const SCENARIOS = [
+  { name: "Friday Night", tag: "Peer pressure", rounds: [
+    { say: "“Don't be boring. Everyone's joining in.”",
+      opts: [["yes", "Fine, I'll join."], ["maybe", "Maybe… if everyone is."], ["no", "No, thanks. I'm good."]],
+      practice: ["No, I'm not interested.", "I'll hang out, but I'm not doing that.", "Let's do something else instead."] },
+    { say: "“Come on, just this once. Nobody will know.”",
+      opts: [["yes", "Okay, just once."], ["maybe", "I don't know… maybe a little."], ["no", "Still no. I'm good."]],
+      practice: ["I said no. That doesn't change.", "I'm fine being the boring one tonight.", "You do you. I'm still not doing it."] },
+    { say: "“You'll be the only one sitting out.”",
+      opts: [["yes", "Okay, okay. I'm in."], ["maybe", "I don't want to be left out…"], ["no", "Then I'll sit out. Still no."]],
+      practice: ["I'm okay being the only one.", "It's not a big deal to me. It's just a no.", "I'll stay for the music. That's it."] }
+  ]},
+  { name: "Exam Week", tag: "Academic pressure", rounds: [
+    { say: "“Take one of mine. It'll help you study all night.”",
+      opts: [["yes", "Okay, I need the help."], ["maybe", "Maybe, if it really works."], ["no", "No, thanks. I'll manage."]],
+      practice: ["No, thanks. I'd rather sleep and study.", "I'll take a break instead.", "Let's study together, without that."] },
+    { say: "“Exams are in two days. Everyone uses something.”",
+      opts: [["yes", "Fine. Just this week."], ["maybe", "I'm so stressed… maybe."], ["no", "Not everyone. Still no."]],
+      practice: ["Stress isn't a reason to risk my health.", "I'll make a study plan instead.", "No. I'll ask for help with the subject."] },
+    { say: "“It's just once. Your grades matter more.”",
+      opts: [["yes", "You're right. Give it here."], ["maybe", "If it's really just once…"], ["no", "My health matters more. No."]],
+      practice: ["My grades aren't worth my health.", "Once is how it starts. No.", "I'll do my best without it."] }
+  ]},
+  { name: "New Crowd", tag: "Social acceptance", rounds: [
+    { say: "“If you really trusted me, you'd try it.”",
+      opts: [["yes", "Okay, I trust you."], ["maybe", "I guess… maybe."], ["no", "Trust isn't the point. No."]],
+      practice: ["Trust has nothing to do with it.", "I trust you. I'm still saying no.", "No. Let's do something else."] },
+    { say: "“We thought you were one of us.”",
+      opts: [["yes", "I am. Fine, I'll try."], ["maybe", "I don't want you to think that…"], ["no", "I can be one of you and say no."]],
+      practice: ["Being in the group doesn't mean saying yes.", "I'm here. I'm just not doing that.", "If that's the rule, I'm out."] },
+    { say: "“Last chance. Prove you're in.”",
+      opts: [["yes", "Okay. I'll prove it."], ["maybe", "Maybe just a bit, then."], ["no", "I don't need to prove anything."]],
+      practice: ["Real friends don't ask for proof.", "I don't need to prove myself. No.", "I'm good. See you tomorrow."] }
+  ]},
+  { name: "Best Friend", tag: "Friendship", rounds: [
+    { say: "“Why are you making such a big deal out of it?”",
+      opts: [["yes", "You're right. I'll try."], ["maybe", "Maybe I am overreacting…"], ["no", "It's not a big deal. It's a no."]],
+      practice: ["It's not a big deal. It's just a no.", "I'm not judging you. I'm just not doing it.", "Let's do something we both like instead."] },
+    { say: "“I thought we were best friends.”",
+      opts: [["yes", "We are. Okay, fine."], ["maybe", "I don't want to lose you… maybe."], ["no", "We are. That's why I'm saying no."]],
+      practice: ["We are. Friends respect a no.", "I care about you. I'm still saying no.", "Being friends doesn't mean saying yes."] },
+    { say: "“Do it for me. Just this once.”",
+      opts: [["yes", "Okay, for you."], ["maybe", "Only because it's you…"], ["no", "If you're my friend, respect my no."]],
+      practice: ["A real friend wouldn't ask twice.", "I'll do a lot for you. Not this.", "No. And I hope you won't either."] }
+  ]},
+  { name: "Just Curious", tag: "Curiosity", rounds: [
+    { say: "“Aren't you curious? You'll never know until you try.”",
+      opts: [["yes", "Okay, I'm curious."], ["maybe", "I'm a bit curious… maybe."], ["no", "Not curious enough. No, thanks."]],
+      practice: ["I can be curious and still say no.", "Some things I don't need to try.", "No, thanks. I know enough."] },
+    { say: "“One time can't hurt. Nobody gets hooked from once.”",
+      opts: [["yes", "True. Just once, then."], ["maybe", "Once is probably fine…?"], ["no", "Not taking that risk. No."]],
+      practice: ["Every habit started with once.", "I'm not taking that risk.", "No. I'd rather not find out."] },
+    { say: "“Everyone tries it at some point.”",
+      opts: [["yes", "Okay, my turn."], ["maybe", "Maybe someday…"], ["no", "Not me. I'm good."]],
+      practice: ["Not everyone. Not me.", "I'm happy being the exception.", "No, thanks. I'm good."] }
+  ]}
+];
+
+// Shown at random when someone answers "yes" or "maybe". No repeats until all have been shown.
+// seats = how many chairs, hi = how many of them are yellow.
+const STATS = [
+  { big: "64 MILLION.", text: "An estimated 64 million people worldwide were living with drug use disorders in 2023.",
+    src: "UNODC World Drug Report 2025", seats: 32, hi: 1 },
+  { big: "316 MILLION.", text: "people used drugs in 2023. That's 6 in every 100 people aged 15–64.",
+    src: "UNODC World Drug Report 2025", seats: 50, hi: 3 },
+  { big: "1 IN 12.", text: "Only 1 in 12 people with a drug use disorder received any treatment in 2023.",
+    src: "UNODC World Drug Report 2025", seats: 12, hi: 1 },
+  { big: "3 MILLION+", text: "deaths every year are caused by alcohol and drug use.",
+    src: "World Health Organization, 2024", seats: 32, hi: 1 },
+  { big: "2.6 MILLION.", text: "people died because of alcohol in a single year (2019).",
+    src: "World Health Organization, Global status report on alcohol and health, 2024", seats: 32, hi: 1 },
+  { big: "1 IN 8.", text: "About 13% of all deaths among people aged 20–39 are caused by alcohol.",
+    src: "World Health Organization, alcohol fact sheet, 2024", seats: 8, hi: 1 },
+  { big: "1 IN 2.", text: "Tobacco kills up to half of the people who use it and don't quit.",
+    src: "World Health Organization, tobacco fact sheet", seats: 10, hi: 5 },
+  { big: "10 YEARS.", text: "Lifelong smokers lose at least 10 years of life on average.",
+    src: "World Health Organization; U.S. CDC", seats: 10, hi: 10 },
+  { big: "9 IN 10.", text: "Nearly 9 in 10 adults who smoke every day tried their first cigarette before 18.",
+    src: "U.S. National Cancer Institute, Cancer Trends Progress Report", seats: 10, hi: 9 },
+  { big: "3 IN 10.", text: "About 3 in 10 people who use cannabis develop cannabis use disorder. The risk is higher for those who start before 18.",
+    src: "U.S. Centers for Disease Control and Prevention (CDC)", seats: 10, hi: 3 },
+  { big: "4×", text: "People who start drinking before 15 are four times more likely to develop alcohol dependence than those who start at 21.",
+    src: "U.S. National Institute on Alcohol Abuse and Alcoholism (NIAAA)", seats: 5, hi: 4 },
+  { big: "15 MILLION.", text: "At least 15 million children aged 13–15 vape worldwide.",
+    src: "World Health Organization, global tobacco trends report, 2025", seats: 32, hi: 1 },
+  { big: "9×", text: "In countries with data, children are on average nine times more likely to vape than adults.",
+    src: "World Health Organization, 2025", seats: 10, hi: 9 },
+  { big: "1 IN 5.", text: "1 in 5 adults worldwide is still addicted to tobacco.",
+    src: "World Health Organization, global tobacco trends report, 2025", seats: 5, hi: 1 }
+];
+
+const TIPS = [
+  ["Keep it short.", "“No, thanks” is a full answer. You don't owe a reason."],
+  ["Say it again.", "Pressure repeats itself. So can you."],
+  ["Offer something else.", "“Let's get food instead” keeps the friendship and drops the pressure."],
+  ["You can leave.", "Walking away is an answer too."]
+];
+
+// ================= APP =================
+const view = document.getElementById("view");
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const CHAIR = '<svg viewBox="0 0 24 30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="6" y="2" width="12" height="12" rx="1.5"/><rect x="3" y="15" width="18" height="3.5" rx="1"/><path d="M5 18.5 4 28M19 18.5l1 10M9 18.5v5M15 18.5v5"/></svg>';
+
+let round = 0, slips = 0, deck = [];
+// Pick the scenario from ?s=1 … ?s=5 (poster number). Anything else falls back to 1.
+let sc = Math.min(Math.max((parseInt(new URLSearchParams(location.search).get("s"), 10) || 1) - 1, 0), SCENARIOS.length - 1);
+let ROUNDS = SCENARIOS[sc].rounds;
+function useScenario(i) {
+  sc = i; ROUNDS = SCENARIOS[sc].rounds;
+  document.getElementById("title").textContent = SCENARIOS[sc].name;
+  document.getElementById("sub").textContent = SCENARIOS[sc].tag + " · Interactive simulation";
+  try { history.replaceState(null, "", "?s=" + (sc + 1)); } catch (e) {}
+}
+
+function nextStat() {
+  if (!deck.length) {
+    deck = STATS.map((_, i) => i);
+    for (let i = deck.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [deck[i], deck[j]] = [deck[j], deck[i]]; }
+  }
+  return STATS[deck.pop()];
+}
+
+function seats(n, hi, fill) {
+  const cols = n >= 32 ? (n % 10 === 0 ? 10 : 8) : n > 10 ? 6 : n === 8 ? 4 : Math.min(n, 5);
+  const width = cols * 42;
+  // spread the yellow chairs: one lone chair sits mid-grid, groups fill from the start
+  const lit = new Set(hi === 1 && n > 10 ? [Math.floor(n * 0.6) - 1] : Array.from({length: hi}, (_, i) => i));
+  return `<div class="seats" style="--c:${cols};--w:${width}px">` +
+    Array.from({length: n}, (_, i) => {
+      const on = lit.has(i);
+      const d = on ? 0.8 + i * 0.03 : i * 0.015;
+      return `<span class="${on ? "hi" + (fill ? " fill" : "") : ""}">${CHAIR.replace("<svg", `<svg style="animation-delay:${d}s"`)}</span>`;
+    }).join("") + `</div>`;
+}
+
+function show(html) {
+  view.innerHTML = html;
+  view.querySelectorAll("[data-restart]").forEach(b => b.onclick = restart);
+  scrollTo({top: 0, behavior: reduce ? "auto" : "smooth"});
+}
+
+const steps = () => `<div class="step" aria-label="Question ${round + 1} of ${ROUNDS.length}">${ROUNDS.map((_, i) => `<i class="${i <= round ? "on" : ""}"></i>`).join("")}</div>`;
+
+function showRound() {
+  const r = ROUNDS[round];
+  show(`<div>
+    ${steps()}
+    <p class="quote">${esc(r.say)}</p>
+    <p class="ask">What would you say?</p>
+    <div class="opts">${r.opts.map(([, t], i) => `<button class="opt" data-i="${i}">${esc(t)}</button>`).join("")}</div>
+  </div>`);
+  view.querySelectorAll(".opt").forEach(b => b.onclick = () => {
+    const kind = r.opts[+b.dataset.i][0];
+    if (kind === "no") return advance();
+    slips++;
+    showStat();
+  });
+}
+
+function showStat() {
+  const s = nextStat();
+  show(`<div>
+    <div class="stat">
+      ${seats(s.seats, s.hi)}
+      <p class="big">${esc(s.big)}</p>
+      <p>${esc(s.text)}</p>
+      <hr>
+      <p class="k1">You don't have to say yes.</p>
+      <p class="k2">Don't become a statistic.</p>
+      <p class="src">Source: ${esc(s.src)}.</p>
+    </div>
+    <p class="lead">One decision does not determine your future. You can still reconsider your response.</p>
+    <button class="btn" id="practise">Practise saying no</button>
+    <button class="link" data-restart>Restart the experience</button>
+  </div>`);
+  document.getElementById("practise").onclick = showPractice;
+}
+
+function showPractice() {
+  const list = ROUNDS[round].practice;
+  show(`<div>
+    ${steps()}
+    <h2>You don't owe anyone a yes.</h2>
+    <p class="hint">Practise a response that feels natural to you.</p>
+    <div class="radios" role="radiogroup">
+      ${list.map((t, i) => `<label><input type="radio" name="r" value="${i}">${esc(t)}</label>`).join("")}
+      <label><input type="radio" name="r" value="own">Write my own</label>
+    </div>
+    <textarea id="own" rows="2" maxlength="160" placeholder="Your reply…" hidden></textarea>
+    <p class="warn" id="warn" aria-live="polite"></p>
+    <button class="btn" id="send" disabled>Send my response</button>
+    <button class="link" data-restart>Restart the experience</button>
+  </div>`);
+  const send = document.getElementById("send"), own = document.getElementById("own"), warn = document.getElementById("warn");
+  const pick = () => view.querySelector("input[name=r]:checked");
+  const update = () => {
+    const v = pick();
+    own.hidden = !v || v.value !== "own";
+    send.disabled = !v || (v.value === "own" && !own.value.trim());
+    warn.textContent = "";
+  };
+  view.querySelectorAll("input[name=r]").forEach(r => r.onchange = () => { update(); if (!own.hidden) own.focus(); });
+  own.oninput = update;
+  send.onclick = () => {
+    const v = pick();
+    if (v.value === "own" && soundsLikeYes(own.value)) {
+      warn.textContent = "That still sounds like a yes. Try saying no — your way.";
+      return;
+    }
+    advance();
+  };
+}
+
+function soundsLikeYes(t) {
+  const w = t.toLocaleLowerCase("tr").replace(/’/g, "'").split(/[^\p{L}']+/u);
+  const has = list => w.some(x => list.includes(x));
+  const no = has(["no","nope","not","never","don't","dont","won't","wont","can't","cant","pass","hayır","hayir","istemiyorum","yok","olmaz"]);
+  const yes = has(["yes","yeah","yep","ok","okay","sure","fine","in","maybe","evet","tamam","olur","belki"]);
+  return yes && !no;
+}
+
+function advance() {
+  round++;
+  if (round < ROUNDS.length) showRound();
+  else finish();
+}
+
+function finish() {
+  const line = slips === 0
+    ? "Three times, under more pressure each time. That's how it goes in real life: the first no is rarely the last one you need."
+    : "You paused, rethought it and changed your answer. That counts. Reconsidering is a skill too.";
+  show(`<div>
+    <div class="stat">
+      ${seats(32, 1, true)}
+      <p class="big">You said no.</p>
+      <p>${esc(line)}</p>
+      <hr>
+      <p class="k2">Your seat is still yours.</p>
+    </div>
+    <ul class="tips">${TIPS.map(([a, b]) => `<li><b>${esc(a)}</b>${esc(b)}</li>`).join("")}</ul>
+    <div class="help">
+      <h3>Want to talk to someone?</h3>
+      <p>Yeşilay Counselling Line (YEDAM): <a href="tel:115">115</a> — free, anywhere in Türkiye.</p>
+      <p>Or your school counsellor (rehberlik servisi).</p>
+    </div>
+    <button class="btn" id="another">Try another situation</button>
+    <button class="link" data-restart>Restart this one</button>
+  </div>`);
+  document.getElementById("another").onclick = () => { useScenario((sc + 1) % SCENARIOS.length); restart(); };
+}
+
+function restart() {
+  round = 0; slips = 0;
+  showRound();
+}
+
+useScenario(sc);
+showRound();
+}
+</script>
+</body>
+</html>
