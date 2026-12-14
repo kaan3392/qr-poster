@@ -65,6 +65,7 @@ textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:#151
 .help h3{font-size:17px;margin:0 0 6px}
 .help p{margin:0 0 4px;color:var(--mut);font-size:15px}
 .help a{color:var(--y);font-weight:600}
+.help a.go{display:flex;align-items:center;justify-content:center;min-height:48px;margin:10px 0 12px;border-radius:999px;background:var(--y);color:#1d1a0c;text-decoration:none;padding:10px 16px;text-align:center}
 .foot{color:#7b7b78;font-size:13px;text-align:center;margin:14px 8px 0}
 @keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important}}
@@ -79,13 +80,15 @@ textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:#151
     </header>
     <div id="view" aria-live="polite"></div>
   </section>
-  <p class="foot">Empty Seat — a school awareness project. Nothing you choose is saved or sent anywhere.</p>
+  <p class="foot">Empty Seat — a student awareness project at Yeditepe University. Only anonymous visit counts are recorded; nothing you choose is saved.</p>
 </main>
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
 <script>
 {
 // ================= CONTENT (edit text here) =================
 
-// Five scenarios, one per poster. Poster QR codes open ?s=1 … ?s=5.
+// Five scenarios, one per poster. Poster QR codes open /1 … /5.
 // Each scenario has three rounds; every "no" leads to the next, slightly stronger push.
 const SCENARIOS = [
   { name: "Friday Night", tag: "Peer pressure", rounds: [
@@ -145,7 +148,7 @@ const SCENARIOS = [
   ]}
 ];
 
-// Shown at random when someone answers "yes" or "maybe". No repeats until all have been shown.
+// Drug statistics, shown at random when someone answers "yes" or "maybe". No repeats until all have been shown.
 // seats = how many chairs, hi = how many of them are yellow.
 const STATS = [
   { big: "64 MILLION.", text: "An estimated 64 million people worldwide were living with drug use disorders in 2023.",
@@ -154,28 +157,24 @@ const STATS = [
     src: "UNODC World Drug Report 2025", seats: 50, hi: 3 },
   { big: "1 IN 12.", text: "Only 1 in 12 people with a drug use disorder received any treatment in 2023.",
     src: "UNODC World Drug Report 2025", seats: 12, hi: 1 },
-  { big: "3 MILLION+", text: "deaths every year are caused by alcohol and drug use.",
+  { big: "1 IN 18.", text: "For women with a drug use disorder, it's even lower: only about 1 in 18 gets treatment.",
+    src: "UNODC World Drug Report 2025", seats: 18, hi: 1 },
+  { big: "600,000.", text: "deaths every year are caused by drug use worldwide.",
     src: "World Health Organization, 2024", seats: 32, hi: 1 },
-  { big: "2.6 MILLION.", text: "people died because of alcohol in a single year (2019).",
-    src: "World Health Organization, Global status report on alcohol and health, 2024", seats: 32, hi: 1 },
-  { big: "1 IN 8.", text: "About 13% of all deaths among people aged 20–39 are caused by alcohol.",
-    src: "World Health Organization, alcohol fact sheet, 2024", seats: 8, hi: 1 },
-  { big: "1 IN 2.", text: "Tobacco kills up to half of the people who use it and don't quit.",
-    src: "World Health Organization, tobacco fact sheet", seats: 10, hi: 5 },
-  { big: "10 YEARS.", text: "Lifelong smokers lose at least 10 years of life on average.",
-    src: "World Health Organization; U.S. CDC", seats: 10, hi: 10 },
-  { big: "9 IN 10.", text: "Nearly 9 in 10 adults who smoke every day tried their first cigarette before 18.",
-    src: "U.S. National Cancer Institute, Cancer Trends Progress Report", seats: 10, hi: 9 },
-  { big: "3 IN 10.", text: "About 3 in 10 people who use cannabis develop cannabis use disorder. The risk is higher for those who start before 18.",
+  { big: "244 MILLION.", text: "people used cannabis in a single year. It's the world's most widely used drug.",
+    src: "UNODC World Drug Report 2025", seats: 32, hi: 1 },
+  { big: "3 IN 10.", text: "About 3 in 10 people who use cannabis develop cannabis use disorder. The risk is higher for those who start young.",
     src: "U.S. Centers for Disease Control and Prevention (CDC)", seats: 10, hi: 3 },
-  { big: "4×", text: "People who start drinking before 15 are four times more likely to develop alcohol dependence than those who start at 21.",
-    src: "U.S. National Institute on Alcohol Abuse and Alcoholism (NIAAA)", seats: 5, hi: 4 },
-  { big: "15 MILLION.", text: "At least 15 million children aged 13–15 vape worldwide.",
-    src: "World Health Organization, global tobacco trends report, 2025", seats: 32, hi: 1 },
-  { big: "9×", text: "In countries with data, children are on average nine times more likely to vape than adults.",
-    src: "World Health Organization, 2025", seats: 10, hi: 9 },
-  { big: "1 IN 5.", text: "1 in 5 adults worldwide is still addicted to tobacco.",
-    src: "World Health Organization, global tobacco trends report, 2025", seats: 5, hi: 1 }
+  { big: "25 MILLION.", text: "people used cocaine in 2023, up from 17 million ten years earlier.",
+    src: "UNODC World Drug Report 2025", seats: 32, hi: 1 },
+  { big: "7 IN 10.", text: "Of the fake pills found to contain fentanyl, 7 in 10 held a potentially deadly dose. You can't see it, smell it or taste it.",
+    src: "U.S. Drug Enforcement Administration (DEA), One Pill Can Kill", seats: 10, hi: 7 },
+  { big: "2 MG.", text: "Just 2 milligrams of fentanyl, about the size of a few grains of salt, can be a deadly dose.",
+    src: "U.S. Drug Enforcement Administration (DEA)", seats: 32, hi: 1 },
+  { big: "427.", text: "people died directly from drugs in Türkiye in 2024. That's 42% more than the year before.",
+    src: "Türkiye Drug Report 2025 (Türkiye Uyuşturucu Raporu)", seats: 10, hi: 4 },
+  { big: "BONZAI.", text: "In Türkiye, synthetic cannabinoids (“bonzai”) caused more drug-related deaths in 2024 than any other substance.",
+    src: "Türkiye Drug Report 2025 (Türkiye Uyuşturucu Raporu)", seats: 32, hi: 1 }
 ];
 
 const TIPS = [
@@ -192,14 +191,15 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">"
 const CHAIR = '<svg viewBox="0 0 24 30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="6" y="2" width="12" height="12" rx="1.5"/><rect x="3" y="15" width="18" height="3.5" rx="1"/><path d="M5 18.5 4 28M19 18.5l1 10M9 18.5v5M15 18.5v5"/></svg>';
 
 let round = 0, slips = 0, deck = [];
-// Pick the scenario from ?s=1 … ?s=5 (poster number). Anything else falls back to 1.
-let sc = Math.min(Math.max((parseInt(new URLSearchParams(location.search).get("s"), 10) || 1) - 1, 0), SCENARIOS.length - 1);
+// Pick the scenario from the poster number: /1 … /5 (or ?s=1 … ?s=5). Anything else falls back to 1.
+const num = +(location.pathname.match(/^\/(\d)\/?$/) || [])[1] || parseInt(new URLSearchParams(location.search).get("s"), 10) || 1;
+let sc = Math.min(Math.max(num - 1, 0), SCENARIOS.length - 1);
 let ROUNDS = SCENARIOS[sc].rounds;
 function useScenario(i) {
   sc = i; ROUNDS = SCENARIOS[sc].rounds;
   document.getElementById("title").textContent = SCENARIOS[sc].name;
   document.getElementById("sub").textContent = SCENARIOS[sc].tag + " · Interactive simulation";
-  try { history.replaceState(null, "", "?s=" + (sc + 1)); } catch (e) {}
+  try { if (location.protocol.startsWith("http")) history.replaceState(null, "", "/" + (sc + 1)); } catch (e) {}
 }
 
 function nextStat() {
@@ -330,8 +330,9 @@ function finish() {
     <ul class="tips">${TIPS.map(([a, b]) => `<li><b>${esc(a)}</b>${esc(b)}</li>`).join("")}</ul>
     <div class="help">
       <h3>Want to talk to someone?</h3>
+      <p>Yeditepe University's Psychological Counselling and Guidance Unit (YURES) is here for students.</p>
+      <a class="go" href="https://ogrencimerkezi.yeditepe.edu.tr/psikolojik-danismanlik-ve-rehberlik-birimi" target="_blank" rel="noopener">Book an appointment at YURES</a>
       <p>Yeşilay Counselling Line (YEDAM): <a href="tel:115">115</a> — free, anywhere in Türkiye.</p>
-      <p>Or your school counsellor (rehberlik servisi).</p>
     </div>
     <button class="btn" id="another">Try another situation</button>
     <button class="link" data-restart>Restart this one</button>
