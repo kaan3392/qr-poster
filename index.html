@@ -66,6 +66,7 @@ textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:#151
 .help p{margin:0 0 4px;color:var(--mut);font-size:15px}
 .help a{color:var(--y);font-weight:600}
 .help a.go{display:flex;align-items:center;justify-content:center;min-height:48px;margin:10px 0 12px;border-radius:999px;background:var(--y);color:#1d1a0c;text-decoration:none;padding:10px 16px;text-align:center}
+.later{margin-top:22px}
 .foot{color:#7b7b78;font-size:13px;text-align:center;margin:14px 8px 0}
 @keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important}}
@@ -177,6 +178,14 @@ const STATS = [
     src: "Türkiye Drug Report 2025 (Türkiye Uyuşturucu Raporu)", seats: 32, hi: 1 }
 ];
 
+// Support box, shown after a "yes"/"maybe" and on the final screen.
+const HELP = `<div class="help">
+  <h3>Want to talk to someone?</h3>
+  <p>Yeditepe University's Psychological Counselling and Guidance Unit (YURES) is here for students.</p>
+  <a class="go" href="https://ogrencimerkezi.yeditepe.edu.tr/psikolojik-danismanlik-ve-rehberlik-birimi" target="_blank" rel="noopener">Book an appointment at YURES</a>
+  <p>Yeşilay Counselling Line (YEDAM): <a href="tel:115">115</a> — free, anywhere in Türkiye.</p>
+</div>`;
+
 const TIPS = [
   ["Keep it short.", "“No, thanks” is a full answer. You don't owe a reason."],
   ["Say it again.", "Pressure repeats itself. So can you."],
@@ -261,6 +270,7 @@ function showStat() {
     </div>
     <p class="lead">One decision does not determine your future. You can still reconsider your response.</p>
     <button class="btn" id="practise">Practise saying no</button>
+    <div class="later">${HELP}</div>
     <button class="link" data-restart>Restart the experience</button>
   </div>`);
   document.getElementById("practise").onclick = showPractice;
@@ -328,12 +338,7 @@ function finish() {
       <p class="k2">Your seat is still yours.</p>
     </div>
     <ul class="tips">${TIPS.map(([a, b]) => `<li><b>${esc(a)}</b>${esc(b)}</li>`).join("")}</ul>
-    <div class="help">
-      <h3>Want to talk to someone?</h3>
-      <p>Yeditepe University's Psychological Counselling and Guidance Unit (YURES) is here for students.</p>
-      <a class="go" href="https://ogrencimerkezi.yeditepe.edu.tr/psikolojik-danismanlik-ve-rehberlik-birimi" target="_blank" rel="noopener">Book an appointment at YURES</a>
-      <p>Yeşilay Counselling Line (YEDAM): <a href="tel:115">115</a> — free, anywhere in Türkiye.</p>
-    </div>
+    ${HELP}
     <button class="btn" id="another">Try another situation</button>
     <button class="link" data-restart>Restart this one</button>
   </div>`);
