@@ -89,7 +89,7 @@ textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(
   <section class="card">
     <header>
       <img src="/brand/es-light.svg" alt="" width="52" height="54">
-      <div><p class="brand">EMPTY <span>SEAT</span></p><p class="slogan" lang="en">YOUR PLACE IS STILL HERE.</p></div>
+      <div><p class="brand">EMPTY <span>SEAT</span></p><p class="slogan" id="slogan">YOUR PLACE IS STILL HERE.</p></div>
     </header>
     <div class="bar">
       <div><h1 id="title">Friday Night</h1><p class="sub" id="sub">Peer pressure</p></div>
@@ -282,9 +282,9 @@ const TIPS_TR = [
   ["Oradan ayrılabilirsin.", "Çekip gitmek de bir cevaptır."]
 ];
 
-// Interface text in both languages. The slogan stays in English: it is part of the brand.
+// Interface text in both languages.
 const UI = {
-  en: { ask: "What would you say?", step: (a, b) => `Question ${a} of ${b}`, k1: "You don't have to say yes.", k2: "Don't become a statistic.", src: "Source",
+  en: { slogan: "YOUR PLACE IS STILL HERE.", ask: "What would you say?", step: (a, b) => `Question ${a} of ${b}`, k1: "You don't have to say yes.", k2: "Don't become a statistic.", src: "Source",
     lead: "One decision does not determine your future. You can still reconsider your response.", practise: "Practise saying no", restart: "Restart the experience",
     h2: "You don't owe anyone a yes.", hint: "Practise a response that feels natural to you.", own: "Write my own", ph: "Your reply…", send: "Send my response",
     warn: "That still sounds like a yes. Try saying no — your way.", said: "You said no.", seat: "Your seat is still yours.",
@@ -294,7 +294,7 @@ const UI = {
     yures: "Yeditepe University's Psychological Counselling and Guidance Unit (YURES) is here for students.", book: "Book an appointment at YURES",
     yedam: ["Yeşilay Counselling Line (YEDAM): ", " — free, anywhere in Türkiye."],
     foot: "Yeditepe University — student social responsibility campaign. Only anonymous visit counts are recorded; nothing you choose is saved." },
-  tr: { ask: "Sen ne derdin?", step: (a, b) => `${b} sorudan ${a}.`, k1: "Evet demek zorunda değilsin.", k2: "Bir istatistik olma.", src: "Kaynak",
+  tr: { slogan: "YERİN HÂLÂ BURADA.", ask: "Sen ne derdin?", step: (a, b) => `${b} sorudan ${a}.`, k1: "Evet demek zorunda değilsin.", k2: "Bir istatistik olma.", src: "Kaynak",
     lead: "Tek bir karar geleceğini belirlemez. Cevabını hâlâ yeniden düşünebilirsin.", practise: "Hayır demeyi dene", restart: "Baştan başla",
     h2: "Kimseye bir evet borçlu değilsin.", hint: "Sana doğal gelen bir cevap seç.", own: "Kendim yazacağım", ph: "Cevabın…", send: "Cevabımı gönder",
     warn: "Bu hâlâ evet gibi duruyor. Kendi tarzınla hayır demeyi dene.", said: "Hayır dedin.", seat: "Yerin hâlâ senin.",
@@ -344,6 +344,7 @@ function setLang(l) {
   lang = l; t = UI[l];
   document.documentElement.lang = l;
   document.getElementById("foot").textContent = t.foot;
+  document.getElementById("slogan").textContent = t.slogan;
   document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === l));
   useScenario(sc);
   if (redraw) redraw();
