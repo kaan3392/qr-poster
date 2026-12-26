@@ -202,84 +202,85 @@ const TIPS = [
 ];
 
 
-// Turkish text. Same order as the English SCENARIOS / STATS / TIPS above.
+// Turkish version: written the way students talk, not translated line by line.
+// Keep the same order (and yes / maybe / no) as the English SCENARIOS / STATS / TIPS above.
 const SCENARIOS_TR = [
-  { name: "Cuma Gecesi", tag: "Akran baskısı", rounds: [
-    { say: "“Sıkıcı olma. Herkes katılıyor.”",
-      opts: [["yes", "Tamam, ben de varım."], ["maybe", "Belki… herkes katılıyorsa."], ["no", "Yok, sağ ol. Ben almayayım."]],
-      practice: ["Hayır, ilgilenmiyorum.", "Sizinle takılırım ama onu yapmam.", "Gelin başka bir şey yapalım."] },
-    { say: "“Hadi ama, bir kerecik. Kimsenin haberi olmaz.”",
-      opts: [["yes", "Tamam, bir kerecik."], ["maybe", "Bilmem… belki birazcık."], ["no", "Yine hayır. Ben böyle iyiyim."]],
-      practice: ["Hayır dedim, fikrim değişmedi.", "Bu gece sıkıcı olan ben olayım, sorun değil.", "Sen bilirsin. Ben yine de yapmıyorum."] },
-    { say: "“Bir tek sen katılmamış olacaksın.”",
-      opts: [["yes", "Tamam, tamam. Varım."], ["maybe", "Dışarıda kalmak istemiyorum…"], ["no", "Olsun, katılmam. Yine hayır."]],
-      practice: ["Tek kişi olmak beni rahatsız etmiyor.", "Büyütülecek bir şey yok. Sadece hayır diyorum.", "Müzik için kalırım. O kadar."] }
+  { name: "Cuma Akşamı", tag: "Akran baskısı", rounds: [
+    { say: "“Ya bozma ortamı, herkes deniyor işte.”",
+      opts: [["yes", "İyi, ver hadi."], ["maybe", "Bilmem ki… herkes deniyorsa…"], ["no", "Yok, ben almayayım."]],
+      practice: ["Yok ya, bana göre değil.", "Takılırım sizinle ama ona yokum.", "Boş verin onu, çıkıp bir şeyler yiyelim."] },
+    { say: "“Bir kereden bir şey olmaz ya. Kim bilecek?”",
+      opts: [["yes", "Tamam, bir kerelik."], ["maybe", "Azıcık baksam mı acaba…"], ["no", "Yok dedim ya, almayayım."]],
+      practice: ["Yok dedim, ısrar etme.", "Ortamı bozan ben olayım, dert değil.", "Sen bilirsin, ben yokum."] },
+    { say: "“Bir sen kaldın ha, haberin olsun.”",
+      opts: [["yes", "Of, tamam. Ver."], ["maybe", "Dışlanmak da istemiyorum ama…"], ["no", "Kalayım, sorun değil."]],
+      practice: ["Bir ben kalayım, ne olacak?", "Uzatmayalım, yok işte.", "Ben müziğe geldim, böyle iyiyim."] }
   ]},
-  { name: "Sınav Haftası", tag: "Akademik baskı", rounds: [
-    { say: "“Benimkinden bir tane al. Bütün gece çalışırsın.”",
-      opts: [["yes", "Tamam, ihtiyacım var."], ["maybe", "Gerçekten işe yarıyorsa, belki."], ["no", "Yok, sağ ol. Ben hallederim."]],
-      practice: ["Sağ ol, uyuyup öyle çalışmayı tercih ederim.", "Onun yerine biraz mola vereceğim.", "Birlikte çalışalım ama onsuz."] },
-    { say: "“Sınavlara iki gün kaldı. Herkes bir şey kullanıyor.”",
-      opts: [["yes", "Peki. Sadece bu hafta."], ["maybe", "Çok stresliyim… belki."], ["no", "Herkes değil. Yine hayır."]],
-      practice: ["Stres, sağlığımı riske atmam için bir sebep değil.", "Onun yerine bir çalışma planı yapacağım.", "Hayır. Ders için birinden yardım isteyeceğim."] },
-    { say: "“Sadece bir kere. Notların daha önemli.”",
-      opts: [["yes", "Haklısın. Ver bakalım."], ["maybe", "Gerçekten bir kereyse…"], ["no", "Sağlığım daha önemli. Hayır."]],
-      practice: ["Notlarım sağlığıma değmez.", "Her şey bir kereyle başlıyor. Hayır.", "Onsuz elimden geleni yapacağım."] }
+  { name: "Final Haftası", tag: "Ders stresi", rounds: [
+    { say: "“Al bir tane benden, sabaha kadar çalışırsın.”",
+      opts: [["yes", "Ver ya, yoksa yetişmeyecek."], ["maybe", "Cidden işe yarıyor mu ki?"], ["no", "Sağ ol, ben hallederim."]],
+      practice: ["Yok, ben biraz uyuyup öyle çalışacağım.", "Bir hava alıp geleyim, yeter bana.", "Gel beraber çalışalım ama onsuz."] },
+    { say: "“Finale iki gün var. Millet neyle ayakta duruyor sanıyorsun?”",
+      opts: [["yes", "İyi, bu haftalık."], ["maybe", "Kafayı yiyeceğim zaten… bilmiyorum."], ["no", "Millet yapsın, ben yokum."]],
+      practice: ["Stresliyim diye sağlığımla oynayamam.", "Çıkmışlara bakarım, idare ederim.", "Yok. Notu iyi birinden yardım isterim."] },
+    { say: "“Bir kerecik ya. Dersten kalmaktan iyidir.”",
+      opts: [["yes", "Doğru diyorsun, ver."], ["maybe", "Bir kerelikse belki…"], ["no", "Kalırsam kalırım. Yok."]],
+      practice: ["Hiçbir ders buna değmez.", "Hep “bir kerecik” diye başlıyor. Yok.", "Bütü var, seneye alttan alırım. Bunun telafisi yok."] }
   ]},
-  { name: "Yeni Çevre", tag: "Sosyal kabul", rounds: [
-    { say: "“Bana gerçekten güvensen denerdin.”",
-      opts: [["yes", "Tamam, sana güveniyorum."], ["maybe", "Sanırım… belki."], ["no", "Mesele güven değil. Hayır."]],
-      practice: ["Bunun güvenle ilgisi yok.", "Sana güveniyorum. Yine de hayır.", "Hayır. Gel başka bir şey yapalım."] },
-    { say: "“Seni bizden sanıyorduk.”",
-      opts: [["yes", "Sizdenim. Peki, deneyeyim."], ["maybe", "Öyle düşünmenizi istemem…"], ["no", "Hem sizden olur hem hayır derim."]],
-      practice: ["Grupta olmak her şeye evet demek değil.", "Buradayım. Sadece onu yapmıyorum.", "Kural buysa ben yokum."] },
-    { say: "“Son şansın. Bizden olduğunu kanıtla.”",
-      opts: [["yes", "Tamam. Kanıtlayacağım."], ["maybe", "Belki birazcık, o zaman."], ["no", "Bir şey kanıtlamam gerekmiyor."]],
-      practice: ["Gerçek arkadaş kanıt istemez.", "Kendimi kanıtlamam gerekmiyor. Hayır.", "Ben almayayım. Yarın görüşürüz."] }
+  { name: "Yeni Ortam", tag: "Kabul görme", rounds: [
+    { say: "“Bana güvenmiyor musun? Güvensen denerdin.”",
+      opts: [["yes", "Güveniyorum ya, ver."], ["maybe", "Yok, güveniyorum da…"], ["no", "Güvenle alakası yok. İstemiyorum."]],
+      practice: ["Ne alakası var güvenle?", "Sana güveniyorum, buna güvenmiyorum.", "Yok, gel başka bir şey yapalım."] },
+    { say: "“Biz de seni bizden sanmıştık.”",
+      opts: [["yes", "Sizdenim ya. Ver bakalım."], ["maybe", "Öyle demeyin ya, bir düşüneyim…"], ["no", "Sizdenim ama buna yokum."]],
+      practice: ["Aynı ortamdayız diye her şeye var mı diyeceğim?", "Buradayım işte, sadece ona yokum.", "Şart buysa ben kaçar."] },
+    { say: "“Hadi, göster bakalım bizden misin?”",
+      opts: [["yes", "Al, gör o zaman."], ["maybe", "Ucundan baksam sayılır mı?"], ["no", "Kimseye bir şey kanıtlamam gerekmiyor."]],
+      practice: ["Arkadaş dediğin sınava sokmaz.", "Kanıtlayacak bir şeyim yok, sağ olun.", "Ben almayayım. Yarın kampüste görüşürüz."] }
   ]},
-  { name: "En Yakın Arkadaş", tag: "Arkadaşlık", rounds: [
-    { say: "“Bunu neden bu kadar büyütüyorsun?”",
-      opts: [["yes", "Haklısın. Deneyeyim."], ["maybe", "Belki de abartıyorum…"], ["no", "Büyütmüyorum. Sadece hayır diyorum."]],
-      practice: ["Büyütülecek bir şey yok. Sadece hayır.", "Seni yargılamıyorum. Ben yapmıyorum, o kadar.", "Gel ikimizin de sevdiği bir şey yapalım."] },
-    { say: "“Ben de seni en yakın arkadaşım sanıyordum.”",
-      opts: [["yes", "Öyleyim. Tamam, peki."], ["maybe", "Seni kaybetmek istemem… belki."], ["no", "Öyleyim. Bu yüzden hayır diyorum."]],
-      practice: ["Öyleyim. Arkadaş dediğin hayıra saygı duyar.", "Seni önemsiyorum. Yine de hayır.", "Arkadaş olmak her şeye evet demek değil."] },
-    { say: "“Benim için yap. Sadece bu seferlik.”",
-      opts: [["yes", "Tamam, senin için."], ["maybe", "Sırf sen istiyorsun diye…"], ["no", "Arkadaşımsan hayır dememe saygı duy."]],
-      practice: ["Gerçek bir arkadaş ikinci kez sormazdı.", "Senin için çok şey yaparım. Bunu değil.", "Hayır. Umarım sen de yapmazsın."] }
+  { name: "En Yakının", tag: "Arkadaşlık", rounds: [
+    { say: "“Ne abarttın ya, altı üstü bir kere.”",
+      opts: [["yes", "Haklısın, ver."], ["maybe", "Abartıyor muyum acaba?"], ["no", "Abartmıyorum, istemiyorum."]],
+      practice: ["Abartmıyorum, canım istemiyor.", "Sana karışmıyorum, ben yokum sadece.", "Kalk, bir kahve içelim. Benden."] },
+    { say: "“Bir de kanka olacağız…”",
+      opts: [["yes", "Tamam ya, darılma. Ver."], ["maybe", "Aramız bozulmasın şimdi…"], ["no", "Kankayız da ondan yok diyorum."]],
+      practice: ["Kankaysak yok dediğimde anlarsın.", "Sen benim için değerlisin, ama yok.", "Kankayız diye her şeye tamam diyemem."] },
+    { say: "“Hatırım için ya, bu seferlik.”",
+      opts: [["yes", "Senin hatırına, iyi."], ["maybe", "Sırf sen dedin diye bak…"], ["no", "Hatırım varsa ısrar etme."]],
+      practice: ["Hatırın büyük ama bu olmaz.", "Başka ne istersen varım, buna yokum.", "Yok. Sen de bırak şunu, gel gidelim."] }
   ]},
-  { name: "Sadece Merak", tag: "Merak", rounds: [
-    { say: "“Merak etmiyor musun? Denemeden bilemezsin.”",
-      opts: [["yes", "Tamam, merak ettim."], ["maybe", "Biraz merak ediyorum… belki."], ["no", "O kadar da değil. Yok, sağ ol."]],
-      practice: ["Hem merak edip hem hayır diyebilirim.", "Bazı şeyleri denemem gerekmiyor.", "Sağ ol, yeterince biliyorum."] },
-    { say: "“Bir kereden bir şey olmaz. Kimse bir kerede bağımlı olmaz.”",
-      opts: [["yes", "Doğru. Bir kere, o zaman."], ["maybe", "Bir kereden bir şey olmaz herhalde…"], ["no", "O riski almıyorum. Hayır."]],
-      practice: ["Her alışkanlık bir kereyle başladı.", "O riski almıyorum.", "Hayır. Öğrenmesem de olur."] },
-    { say: "“Herkes bir noktada deniyor.”",
-      opts: [["yes", "Tamam, sıra bende."], ["maybe", "Belki bir gün…"], ["no", "Ben değil. Böyle iyiyim."]],
-      practice: ["Herkes değil. Ben değilim.", "İstisna olmaktan memnunum.", "Yok, sağ ol. Böyle iyiyim."] }
+  { name: "Merak İşte", tag: "Merak", rounds: [
+    { say: "“Hiç mi merak etmiyorsun? Denemeden bilemezsin.”",
+      opts: [["yes", "Ediyorum aslında, ver."], ["maybe", "Merak etmiyor değilim…"], ["no", "O kadar da merak etmiyorum."]],
+      practice: ["Merak ediyorum ama denemem.", "Her şeyi de denemek şart değil.", "Ne olduğunu biliyorum, bana yeter."] },
+    { say: "“Bir kereyle kimse bağımlı olmaz ya.”",
+      opts: [["yes", "Doğru, bir kereden ne çıkar?"], ["maybe", "Olmaz herhalde, değil mi…"], ["no", "O riske girmem."]],
+      practice: ["Herkes “bir kere” diye başlıyor zaten.", "Bunun kumarını oynamam.", "Yok, öğrenmesem de olur."] },
+    { say: "“Üniversitede denemeyeceksin de ne zaman deneyeceksin?”",
+      opts: [["yes", "O da doğru. Ver hadi."], ["maybe", "Belki bir ara…"], ["no", "Hiçbir zaman. İyiyim böyle."]],
+      practice: ["Denemeyiversem ne olur?", "Üniversiteden aklımda bu kalmasın.", "Yok, sağ ol. Keyfim yerinde."] }
   ]}
 ];
-const UNODC_TR = "UNODC Dünya Uyuşturucu Raporu 2025";
+const UNODC_TR = "Birleşmiş Milletler (UNODC), Dünya Uyuşturucu Raporu 2025";
 const STATS_TR = [
-  ["64 MİLYON.", "2023'te dünya genelinde tahminen 64 milyon kişi madde kullanım bozukluğuyla yaşıyordu.", UNODC_TR],
-  ["316 MİLYON.", "kişi 2023'te uyuşturucu kullandı. Bu, 15–64 yaş arasındaki her 100 kişiden 6'sı demek.", UNODC_TR],
-  ["12'DE 1.", "2023'te madde kullanım bozukluğu olan her 12 kişiden yalnızca 1'i tedavi alabildi.", UNODC_TR],
-  ["18'DE 1.", "Madde kullanım bozukluğu olan kadınlarda oran daha da düşük: yaklaşık 18 kişiden yalnızca 1'i tedavi görüyor.", UNODC_TR],
-  ["600.000.", "Dünyada her yıl yaklaşık bu kadar insan uyuşturucu kullanımı yüzünden ölüyor.", "Dünya Sağlık Örgütü (WHO), 2024"],
-  ["244 MİLYON.", "kişi bir yıl içinde esrar kullandı. Esrar, dünyada en yaygın kullanılan uyuşturucu.", UNODC_TR],
-  ["10'DA 3.", "Esrar kullanan her 10 kişiden yaklaşık 3'ünde esrar kullanım bozukluğu görülüyor. Genç yaşta başlayanlarda risk daha yüksek.", "ABD Hastalık Kontrol ve Önleme Merkezleri (CDC)"],
-  ["25 MİLYON.", "kişi 2023'te kokain kullandı. On yıl önce bu sayı 17 milyondu.", UNODC_TR],
-  ["10'DA 7.", "Fentanil içerdiği saptanan her 10 sahte haptan 7'sinde ölümcül olabilecek doz vardı. Göremezsin, kokusunu ya da tadını alamazsın.", "ABD Uyuşturucuyla Mücadele Dairesi (DEA), One Pill Can Kill"],
-  ["2 MG.", "Yalnızca 2 miligram fentanil, yani birkaç tuz tanesi kadarı, ölümcül olabilir.", "ABD Uyuşturucuyla Mücadele Dairesi (DEA)"],
-  ["427.", "kişi 2024'te Türkiye'de doğrudan uyuşturucu yüzünden öldü. Bu, bir önceki yıla göre %42 daha fazla.", "Türkiye Uyuşturucu Raporu 2025"],
-  ["BONZAİ.", "2024'te Türkiye'de uyuşturucuya bağlı ölümlerin en çok görüldüğü madde sentetik kannabinoidler (“bonzai”) oldu.", "Türkiye Uyuşturucu Raporu 2025"]
+  ["64 MİLYON.", "2023'te dünyada yaklaşık 64 milyon insan madde kullanım bozukluğuyla yaşıyordu.", UNODC_TR],
+  ["316 MİLYON.", "2023'te bu kadar insan uyuşturucu kullandı. 15–64 yaş arası her 100 kişiden 6'sı.", UNODC_TR],
+  ["12'DE 1.", "Madde kullanım bozukluğu yaşayan 12 kişiden sadece 1'i tedavi görebiliyor. Girmesi kolay, çıkması değil.", UNODC_TR],
+  ["18'DE 1.", "Madde kullanım bozukluğu yaşayan 18 kadından sadece 1'i tedaviye ulaşabiliyor.", UNODC_TR],
+  ["600.000.", "Uyuşturucu, dünyada her yıl yaklaşık 600 bin insanın hayatına mal oluyor.", "Dünya Sağlık Örgütü (DSÖ), 2024"],
+  ["244 MİLYON.", "Bir yılda esrar kullananların sayısı. Dünyada en çok kullanılan uyuşturucu bu.", UNODC_TR],
+  ["10'DA 3.", "“Ottan bir şey olmaz” derler. Esrar kullanan her 10 kişiden yaklaşık 3'ünde kullanım bozukluğu görülüyor. Erken başlayanda risk daha da yüksek.", "ABD Hastalık Kontrol ve Önleme Merkezleri (CDC)"],
+  ["25 MİLYON.", "2023'te kokain kullananların sayısı. On yıl önce 17 milyondu.", UNODC_TR],
+  ["10'DA 7.", "ABD'de fentanil çıkan her 10 sahte haptan 7'sinde öldürebilecek kadar doz vardı. Bakınca anlaşılmıyor; kokusu da tadı da ele vermiyor.", "ABD Uyuşturucuyla Mücadele Dairesi (DEA), One Pill Can Kill"],
+  ["2 MG.", "2 miligram fentanil, yani birkaç tuz tanesi kadarı, bir insanı öldürebilir.", "ABD Uyuşturucuyla Mücadele Dairesi (DEA)"],
+  ["427.", "2024'te Türkiye'de 427 kişi doğrudan uyuşturucu yüzünden hayatını kaybetti. Bir önceki yıldan %42 fazla.", "Türkiye Uyuşturucu Raporu 2025"],
+  ["BONZAİ.", "2024'te Türkiye'de uyuşturucuya bağlı ölümlerde ilk sırada bonzai vardı.", "Türkiye Uyuşturucu Raporu 2025"]
 ];
 const TIPS_TR = [
-  ["Kısa tut.", "“Yok, sağ ol” yeterli bir cevap. Sebep göstermek zorunda değilsin."],
-  ["Tekrar söyle.", "Baskı kendini tekrar eder. Sen de edebilirsin."],
-  ["Başka bir şey öner.", "“Gel yemek yiyelim” demek arkadaşlığı korur, baskıyı azaltır."],
-  ["Oradan ayrılabilirsin.", "Çekip gitmek de bir cevaptır."]
+  ["Kısa kes.", "“Yok, almayayım” yeter. Kimseye açıklama borcun yok."],
+  ["Israra ısrarla cevap ver.", "Onlar tekrar ediyorsa sen de et: “Yok dedim ya.”"],
+  ["Konuyu değiştir.", "“Hadi bir şeyler yiyelim” de. Hem ortam bozulmaz hem konu kapanır."],
+  ["Kalk git.", "“Ben kaçtım” demek de bir cevap."]
 ];
 
 // Interface text in both languages.
@@ -294,16 +295,16 @@ const UI = {
     yures: "Yeditepe University's Psychological Counselling and Guidance Unit (YURES) is here for students.", book: "Book an appointment at YURES",
     yedam: ["Yeşilay Counselling Line (YEDAM): ", " — free, anywhere in Türkiye."],
     foot: "Yeditepe University — student social responsibility campaign. Only anonymous visit counts are recorded; nothing you choose is saved." },
-  tr: { slogan: "YERİN HÂLÂ BURADA.", ask: "Sen ne derdin?", step: (a, b) => `${b} sorudan ${a}.`, k1: "Evet demek zorunda değilsin.", k2: "Bir istatistik olma.", src: "Kaynak",
-    lead: "Tek bir karar geleceğini belirlemez. Cevabını hâlâ yeniden düşünebilirsin.", practise: "Hayır demeyi dene", restart: "Baştan başla",
-    h2: "Kimseye bir evet borçlu değilsin.", hint: "Sana doğal gelen bir cevap seç.", own: "Kendim yazacağım", ph: "Cevabın…", send: "Cevabımı gönder",
-    warn: "Bu hâlâ evet gibi duruyor. Kendi tarzınla hayır demeyi dene.", said: "Hayır dedin.", seat: "Yerin hâlâ senin.",
-    clean: "Üç kez, her seferinde artan baskıya rağmen. Gerçek hayatta da böyle: ilk hayır çoğu zaman son hayır olmuyor.",
-    slipped: "Durdun, yeniden düşündün ve cevabını değiştirdin. Bu çok değerli. Fikrini değiştirebilmek de bir beceri.",
-    another: "Başka bir durumu dene", again: "Bunu baştan başlat", talk: "Biriyle konuşmak ister misin?",
-    yures: "Yeditepe Üniversitesi Psikolojik Danışmanlık ve Rehberlik Birimi (YURES) öğrencilerin yanında.", book: "YURES'ten randevu al",
-    yedam: ["Yeşilay Danışma Hattı (YEDAM): ", " — Türkiye'nin her yerinden ücretsiz."],
-    foot: "Yeditepe Üniversitesi — öğrenci sosyal sorumluluk kampanyası. Yalnızca anonim ziyaret sayısı tutulur; seçimlerin kaydedilmez." }
+  tr: { slogan: "YERİN HÂLÂ BURADA.", ask: "Sen olsan ne derdin?", step: (a, b) => `${b} sorudan ${a}.`, k1: "Evet demek zorunda değilsin.", k2: "Sen de bir sayı olma.", src: "Kaynak",
+    lead: "Bir cevapla her şey bitmez. Hâlâ fikrini değiştirebilirsin.", practise: "Bir de hayır de", restart: "Baştan al",
+    h2: "Hayır demek de senin hakkın.", hint: "Sen olsan nasıl söylerdin? Ağzına en yakışanı seç.", own: "Kendi cümlemi yazayım", ph: "Yaz bakalım…", send: "Gönder",
+    warn: "Bu biraz “evet” gibi oldu. Bir daha dene, bu sefer net ol.", said: "Hayır dedin.", seat: "Yerin hâlâ senin.",
+    clean: "Hem de üç kere, üstüne geldikleri hâlde. Gerçekte de böyle oluyor: Bir kere hayır demek çoğu zaman yetmiyor.",
+    slipped: "Durdun, düşündün, fikrini değiştirdin. Asıl mesele de bu: Dönmek için geç değil.",
+    another: "Başka bir duruma geç", again: "Bunu baştan al", talk: "Biriyle konuşmak iyi gelebilir.",
+    yures: "Yeditepe'deysen Psikolojik Danışmanlık ve Rehberlik Birimi (YURES) yanında.", book: "YURES'ten randevu al",
+    yedam: ["Yeşilay Danışmanlık Merkezi (YEDAM): ", " — Türkiye'nin her yerinden ücretsiz ara."],
+    foot: "Yeditepe Üniversitesi — öğrenci sosyal sorumluluk kampanyası. Sadece kaç kişinin girdiğini sayıyoruz; ne seçtiğini kaydetmiyoruz." }
 };
 
 // ================= APP =================
@@ -465,8 +466,8 @@ function showPractice(keep) {
 function soundsLikeYes(t) {
   const w = t.toLocaleLowerCase("tr").replace(/’/g, "'").split(/[^\p{L}']+/u);
   const has = list => w.some(x => list.includes(x));
-  const no = has(["no","nope","not","never","don't","dont","won't","wont","can't","cant","pass","hayır","hayir","istemiyorum","istemem","denemem","denemiyorum","almam","almayayım","yapmam","yapmıyorum","değil","yok","olmaz"]);
-  const yes = has(["yes","yeah","yep","ok","okay","sure","fine","in","maybe","evet","tamam","olur","belki"]);
+  const no = has(["no","nope","not","never","don't","dont","won't","wont","can't","cant","pass","hayır","hayir","istemiyorum","istemem","denemem","denemiyorum","almam","almayayım","yapmam","yapmıyorum","değil","yok","yokum","olmaz","istemez","bırak","girmem","içmem","içmiyorum"]);
+  const yes = has(["yes","yeah","yep","ok","okay","sure","fine","in","maybe","evet","tamam","olur","belki","varım","ver","denerim","peki"]);
   return yes && !no;
 }
 
