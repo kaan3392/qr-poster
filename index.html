@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F7F5EF">
 <meta name="robots" content="noindex">
-<meta name="description" content="You don't owe anyone a yes. An interactive school awareness project.">
+<meta name="description" content="You don't owe anyone a yes. YOUR PLACE IS STILL HERE. Yeditepe University student social responsibility campaign.">
 <meta property="og:title" content="Empty Seat">
 <meta property="og:description" content="You don't owe anyone a yes. What would you say?">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23174C35'/%3E%3Cg fill='none' stroke='%23FFFFFF' stroke-width='2' stroke-linejoin='round'%3E%3Crect x='11' y='6' width='10' height='9' rx='1'/%3E%3Crect x='9' y='16' width='14' height='3' rx='1'/%3E%3Cpath d='M10.5 19l-1 7M21.5 19l1 7'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%2240 31 716 742%22%3E%3Cpath fill=%22%23174C35%22 d=%22M672.7 187A344 355 0 0 0 89.1 556H538A43 43 0 0 0 538 470H210.5V372.5H376Q352 327 376 281.5H212.5L219 187Z%22/%3E%3Cpath fill=%22%238BA65A%22 d=%22M720.6 276A344 355 0 0 1 132.5 626.5H548.5C628.8 626.5 687 571.3 687 516C687 451.3 617.7 409.8 533 386.5C497.3 375.8 473.5 356.8 473.5 327C473.5 297.4 492.4 276 518.5 276Z%22/%3E%3C/svg%3E">
 <link rel="preload" href="/fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <title>Empty Seat</title>
-<meta name="claude:search" content="A mobile awareness experience about saying no to 'just this once'. Each screen shows one line of pressure and three replies to choose from; choosing yes or maybe shows a random statistic over a grid of chairs, then a chance to practise saying no. Off-white interface with deep green panels. Similar to an interactive refusal-skills quiz.">
+<meta name="claude:search" content="A mobile awareness experience about saying no to 'just this once'. Each screen shows one line of pressure and three replies to choose from; choosing yes or maybe shows a random statistic over a grid of chairs, then a chance to practise saying no. In Turkish and English. Off-white interface with deep green panels. Similar to an interactive refusal-skills quiz.">
 <style>
 /* Brand: DM Sans only. Palette: #174C35, #8BA65A, #F7F5EF, #333B36, #FFFFFF (lighter tones are these with transparency). */
 @font-face{font-family:"DM Sans";font-weight:100 1000;font-display:swap;src:url(/fonts/dm-sans-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+D, U+20, U+A0, U+100-107, U+10A-11B, U+11E-123, U+126-130, U+132-133, U+136-137, U+139-148, U+14A-151, U+154-15B, U+15E-165, U+168-17E, U+18F, U+192, U+1FC-1FD, U+218-21B, U+237, U+259, U+2C7, U+2DD, U+300-301, U+303-304, U+308, U+1E80-1E85, U+1E9E, U+1EF2-1EF3, U+1EF8-1EF9, U+2020, U+20A8, U+20B9-20BA, U+20BD, U+2113}
@@ -22,9 +22,16 @@ html,body{margin:0;background:var(--bg);color:var(--ink)}
 body{font:400 17px/1.45 "DM Sans",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
 main{max-width:480px;margin:0 auto}
 .card{background:var(--white);border:1px solid var(--line);border-radius:22px;padding:20px 18px 22px;min-height:calc(100svh - 80px)}
-header{display:flex;gap:14px;align-items:center;padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:22px}
-.av{flex:none;width:52px;height:52px;border-radius:50%;background:var(--green);display:grid;place-items:center;color:var(--white)}
-.av svg{width:26px;height:26px}
+header{display:flex;gap:14px;align-items:center;padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:16px}
+header img{flex:none;display:block;width:52px;height:auto}
+.brand{margin:0;font-size:22px;line-height:1.1;font-weight:700;color:var(--green)}
+.brand span{color:var(--sage)}
+.slogan{margin:4px 0 0;font-size:13px;line-height:1.2;font-weight:500}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+.lang{flex:none;display:flex;border:1.5px solid var(--green);border-radius:999px;overflow:hidden}
+.lang button{width:44px;height:44px;border:0;background:none;color:var(--green);font-size:14px;font-weight:500;padding:0}
+.lang button[aria-pressed=true]{background:var(--green);color:var(--white)}
+.lang button:focus-visible{outline-offset:-4px}
 h1{font-size:21px;line-height:1.15;font-weight:700;color:var(--green);margin:0}
 .sub{color:var(--mut);font-size:15px;margin:2px 0 0}
 #view>*{animation:in .4s ease both}
@@ -81,12 +88,16 @@ textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(
 <main>
   <section class="card">
     <header>
-      <div class="av" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="8.5" cy="8" r="3.2"/><circle cx="16" cy="8" r="3.2"/><path d="M3 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5M13.5 14.3c.8-.2 1.6-.3 2.5-.3 3 0 5 2 5 5"/></svg></div>
-      <div><h1 id="title">Friday Night</h1><p class="sub" id="sub">Interactive simulation</p></div>
+      <img src="/brand/es-light.svg" alt="" width="52" height="54">
+      <div><p class="brand">EMPTY <span>SEAT</span></p><p class="slogan" lang="en">YOUR PLACE IS STILL HERE.</p></div>
     </header>
+    <div class="bar">
+      <div><h1 id="title">Friday Night</h1><p class="sub" id="sub">Peer pressure</p></div>
+      <div class="lang" role="group" aria-label="Language / Dil"><button data-lang="tr" lang="tr" aria-label="Türkçe">TR</button><button data-lang="en" lang="en" aria-label="English">EN</button></div>
+    </div>
     <div id="view" aria-live="polite"></div>
   </section>
-  <p class="foot">Empty Seat — a student awareness project at Yeditepe University. Only anonymous visit counts are recorded; nothing you choose is saved.</p>
+  <p class="foot" id="foot"></p>
 </main>
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
@@ -183,14 +194,6 @@ const STATS = [
     src: "Türkiye Drug Report 2025 (Türkiye Uyuşturucu Raporu)", seats: 32, hi: 1 }
 ];
 
-// Support box, shown after a "yes"/"maybe" and on the final screen.
-const HELP = `<div class="help">
-  <h3>Want to talk to someone?</h3>
-  <p>Yeditepe University's Psychological Counselling and Guidance Unit (YURES) is here for students.</p>
-  <a class="go" href="https://ogrencimerkezi.yeditepe.edu.tr/psikolojik-danismanlik-ve-rehberlik-birimi" target="_blank" rel="noopener">Book an appointment at YURES</a>
-  <p>Yeşilay Counselling Line (YEDAM): <a href="tel:115">115</a> — free, anywhere in Türkiye.</p>
-</div>`;
-
 const TIPS = [
   ["Keep it short.", "“No, thanks” is a full answer. You don't owe a reason."],
   ["Say it again.", "Pressure repeats itself. So can you."],
@@ -198,30 +201,164 @@ const TIPS = [
   ["You can leave.", "Walking away is an answer too."]
 ];
 
+
+// Turkish text. Same order as the English SCENARIOS / STATS / TIPS above.
+const SCENARIOS_TR = [
+  { name: "Cuma Gecesi", tag: "Akran baskısı", rounds: [
+    { say: "“Sıkıcı olma. Herkes katılıyor.”",
+      opts: [["yes", "Tamam, ben de varım."], ["maybe", "Belki… herkes katılıyorsa."], ["no", "Yok, sağ ol. Ben almayayım."]],
+      practice: ["Hayır, ilgilenmiyorum.", "Sizinle takılırım ama onu yapmam.", "Gelin başka bir şey yapalım."] },
+    { say: "“Hadi ama, bir kerecik. Kimsenin haberi olmaz.”",
+      opts: [["yes", "Tamam, bir kerecik."], ["maybe", "Bilmem… belki birazcık."], ["no", "Yine hayır. Ben böyle iyiyim."]],
+      practice: ["Hayır dedim, fikrim değişmedi.", "Bu gece sıkıcı olan ben olayım, sorun değil.", "Sen bilirsin. Ben yine de yapmıyorum."] },
+    { say: "“Bir tek sen katılmamış olacaksın.”",
+      opts: [["yes", "Tamam, tamam. Varım."], ["maybe", "Dışarıda kalmak istemiyorum…"], ["no", "Olsun, katılmam. Yine hayır."]],
+      practice: ["Tek kişi olmak beni rahatsız etmiyor.", "Büyütülecek bir şey yok. Sadece hayır diyorum.", "Müzik için kalırım. O kadar."] }
+  ]},
+  { name: "Sınav Haftası", tag: "Akademik baskı", rounds: [
+    { say: "“Benimkinden bir tane al. Bütün gece çalışırsın.”",
+      opts: [["yes", "Tamam, ihtiyacım var."], ["maybe", "Gerçekten işe yarıyorsa, belki."], ["no", "Yok, sağ ol. Ben hallederim."]],
+      practice: ["Sağ ol, uyuyup öyle çalışmayı tercih ederim.", "Onun yerine biraz mola vereceğim.", "Birlikte çalışalım ama onsuz."] },
+    { say: "“Sınavlara iki gün kaldı. Herkes bir şey kullanıyor.”",
+      opts: [["yes", "Peki. Sadece bu hafta."], ["maybe", "Çok stresliyim… belki."], ["no", "Herkes değil. Yine hayır."]],
+      practice: ["Stres, sağlığımı riske atmam için bir sebep değil.", "Onun yerine bir çalışma planı yapacağım.", "Hayır. Ders için birinden yardım isteyeceğim."] },
+    { say: "“Sadece bir kere. Notların daha önemli.”",
+      opts: [["yes", "Haklısın. Ver bakalım."], ["maybe", "Gerçekten bir kereyse…"], ["no", "Sağlığım daha önemli. Hayır."]],
+      practice: ["Notlarım sağlığıma değmez.", "Her şey bir kereyle başlıyor. Hayır.", "Onsuz elimden geleni yapacağım."] }
+  ]},
+  { name: "Yeni Çevre", tag: "Sosyal kabul", rounds: [
+    { say: "“Bana gerçekten güvensen denerdin.”",
+      opts: [["yes", "Tamam, sana güveniyorum."], ["maybe", "Sanırım… belki."], ["no", "Mesele güven değil. Hayır."]],
+      practice: ["Bunun güvenle ilgisi yok.", "Sana güveniyorum. Yine de hayır.", "Hayır. Gel başka bir şey yapalım."] },
+    { say: "“Seni bizden sanıyorduk.”",
+      opts: [["yes", "Sizdenim. Peki, deneyeyim."], ["maybe", "Öyle düşünmenizi istemem…"], ["no", "Hem sizden olur hem hayır derim."]],
+      practice: ["Grupta olmak her şeye evet demek değil.", "Buradayım. Sadece onu yapmıyorum.", "Kural buysa ben yokum."] },
+    { say: "“Son şansın. Bizden olduğunu kanıtla.”",
+      opts: [["yes", "Tamam. Kanıtlayacağım."], ["maybe", "Belki birazcık, o zaman."], ["no", "Bir şey kanıtlamam gerekmiyor."]],
+      practice: ["Gerçek arkadaş kanıt istemez.", "Kendimi kanıtlamam gerekmiyor. Hayır.", "Ben almayayım. Yarın görüşürüz."] }
+  ]},
+  { name: "En Yakın Arkadaş", tag: "Arkadaşlık", rounds: [
+    { say: "“Bunu neden bu kadar büyütüyorsun?”",
+      opts: [["yes", "Haklısın. Deneyeyim."], ["maybe", "Belki de abartıyorum…"], ["no", "Büyütmüyorum. Sadece hayır diyorum."]],
+      practice: ["Büyütülecek bir şey yok. Sadece hayır.", "Seni yargılamıyorum. Ben yapmıyorum, o kadar.", "Gel ikimizin de sevdiği bir şey yapalım."] },
+    { say: "“Ben de seni en yakın arkadaşım sanıyordum.”",
+      opts: [["yes", "Öyleyim. Tamam, peki."], ["maybe", "Seni kaybetmek istemem… belki."], ["no", "Öyleyim. Bu yüzden hayır diyorum."]],
+      practice: ["Öyleyim. Arkadaş dediğin hayıra saygı duyar.", "Seni önemsiyorum. Yine de hayır.", "Arkadaş olmak her şeye evet demek değil."] },
+    { say: "“Benim için yap. Sadece bu seferlik.”",
+      opts: [["yes", "Tamam, senin için."], ["maybe", "Sırf sen istiyorsun diye…"], ["no", "Arkadaşımsan hayır dememe saygı duy."]],
+      practice: ["Gerçek bir arkadaş ikinci kez sormazdı.", "Senin için çok şey yaparım. Bunu değil.", "Hayır. Umarım sen de yapmazsın."] }
+  ]},
+  { name: "Sadece Merak", tag: "Merak", rounds: [
+    { say: "“Merak etmiyor musun? Denemeden bilemezsin.”",
+      opts: [["yes", "Tamam, merak ettim."], ["maybe", "Biraz merak ediyorum… belki."], ["no", "O kadar da değil. Yok, sağ ol."]],
+      practice: ["Hem merak edip hem hayır diyebilirim.", "Bazı şeyleri denemem gerekmiyor.", "Sağ ol, yeterince biliyorum."] },
+    { say: "“Bir kereden bir şey olmaz. Kimse bir kerede bağımlı olmaz.”",
+      opts: [["yes", "Doğru. Bir kere, o zaman."], ["maybe", "Bir kereden bir şey olmaz herhalde…"], ["no", "O riski almıyorum. Hayır."]],
+      practice: ["Her alışkanlık bir kereyle başladı.", "O riski almıyorum.", "Hayır. Öğrenmesem de olur."] },
+    { say: "“Herkes bir noktada deniyor.”",
+      opts: [["yes", "Tamam, sıra bende."], ["maybe", "Belki bir gün…"], ["no", "Ben değil. Böyle iyiyim."]],
+      practice: ["Herkes değil. Ben değilim.", "İstisna olmaktan memnunum.", "Yok, sağ ol. Böyle iyiyim."] }
+  ]}
+];
+const UNODC_TR = "UNODC Dünya Uyuşturucu Raporu 2025";
+const STATS_TR = [
+  ["64 MİLYON.", "2023'te dünya genelinde tahminen 64 milyon kişi madde kullanım bozukluğuyla yaşıyordu.", UNODC_TR],
+  ["316 MİLYON.", "kişi 2023'te uyuşturucu kullandı. Bu, 15–64 yaş arasındaki her 100 kişiden 6'sı demek.", UNODC_TR],
+  ["12'DE 1.", "2023'te madde kullanım bozukluğu olan her 12 kişiden yalnızca 1'i tedavi alabildi.", UNODC_TR],
+  ["18'DE 1.", "Madde kullanım bozukluğu olan kadınlarda oran daha da düşük: yaklaşık 18 kişiden yalnızca 1'i tedavi görüyor.", UNODC_TR],
+  ["600.000.", "Dünyada her yıl yaklaşık bu kadar insan uyuşturucu kullanımı yüzünden ölüyor.", "Dünya Sağlık Örgütü (WHO), 2024"],
+  ["244 MİLYON.", "kişi bir yıl içinde esrar kullandı. Esrar, dünyada en yaygın kullanılan uyuşturucu.", UNODC_TR],
+  ["10'DA 3.", "Esrar kullanan her 10 kişiden yaklaşık 3'ünde esrar kullanım bozukluğu görülüyor. Genç yaşta başlayanlarda risk daha yüksek.", "ABD Hastalık Kontrol ve Önleme Merkezleri (CDC)"],
+  ["25 MİLYON.", "kişi 2023'te kokain kullandı. On yıl önce bu sayı 17 milyondu.", UNODC_TR],
+  ["10'DA 7.", "Fentanil içerdiği saptanan her 10 sahte haptan 7'sinde ölümcül olabilecek doz vardı. Göremezsin, kokusunu ya da tadını alamazsın.", "ABD Uyuşturucuyla Mücadele Dairesi (DEA), One Pill Can Kill"],
+  ["2 MG.", "Yalnızca 2 miligram fentanil, yani birkaç tuz tanesi kadarı, ölümcül olabilir.", "ABD Uyuşturucuyla Mücadele Dairesi (DEA)"],
+  ["427.", "kişi 2024'te Türkiye'de doğrudan uyuşturucu yüzünden öldü. Bu, bir önceki yıla göre %42 daha fazla.", "Türkiye Uyuşturucu Raporu 2025"],
+  ["BONZAİ.", "2024'te Türkiye'de uyuşturucuya bağlı ölümlerin en çok görüldüğü madde sentetik kannabinoidler (“bonzai”) oldu.", "Türkiye Uyuşturucu Raporu 2025"]
+];
+const TIPS_TR = [
+  ["Kısa tut.", "“Yok, sağ ol” yeterli bir cevap. Sebep göstermek zorunda değilsin."],
+  ["Tekrar söyle.", "Baskı kendini tekrar eder. Sen de edebilirsin."],
+  ["Başka bir şey öner.", "“Gel yemek yiyelim” demek arkadaşlığı korur, baskıyı azaltır."],
+  ["Oradan ayrılabilirsin.", "Çekip gitmek de bir cevaptır."]
+];
+
+// Interface text in both languages. The slogan stays in English: it is part of the brand.
+const UI = {
+  en: { ask: "What would you say?", step: (a, b) => `Question ${a} of ${b}`, k1: "You don't have to say yes.", k2: "Don't become a statistic.", src: "Source",
+    lead: "One decision does not determine your future. You can still reconsider your response.", practise: "Practise saying no", restart: "Restart the experience",
+    h2: "You don't owe anyone a yes.", hint: "Practise a response that feels natural to you.", own: "Write my own", ph: "Your reply…", send: "Send my response",
+    warn: "That still sounds like a yes. Try saying no — your way.", said: "You said no.", seat: "Your seat is still yours.",
+    clean: "Three times, under more pressure each time. That's how it goes in real life: the first no is rarely the last one you need.",
+    slipped: "You paused, rethought it and changed your answer. That counts. Reconsidering is a skill too.",
+    another: "Try another situation", again: "Restart this one", talk: "Want to talk to someone?",
+    yures: "Yeditepe University's Psychological Counselling and Guidance Unit (YURES) is here for students.", book: "Book an appointment at YURES",
+    yedam: ["Yeşilay Counselling Line (YEDAM): ", " — free, anywhere in Türkiye."],
+    foot: "Yeditepe University — student social responsibility campaign. Only anonymous visit counts are recorded; nothing you choose is saved." },
+  tr: { ask: "Sen ne derdin?", step: (a, b) => `${b} sorudan ${a}.`, k1: "Evet demek zorunda değilsin.", k2: "Bir istatistik olma.", src: "Kaynak",
+    lead: "Tek bir karar geleceğini belirlemez. Cevabını hâlâ yeniden düşünebilirsin.", practise: "Hayır demeyi dene", restart: "Baştan başla",
+    h2: "Kimseye bir evet borçlu değilsin.", hint: "Sana doğal gelen bir cevap seç.", own: "Kendim yazacağım", ph: "Cevabın…", send: "Cevabımı gönder",
+    warn: "Bu hâlâ evet gibi duruyor. Kendi tarzınla hayır demeyi dene.", said: "Hayır dedin.", seat: "Yerin hâlâ senin.",
+    clean: "Üç kez, her seferinde artan baskıya rağmen. Gerçek hayatta da böyle: ilk hayır çoğu zaman son hayır olmuyor.",
+    slipped: "Durdun, yeniden düşündün ve cevabını değiştirdin. Bu çok değerli. Fikrini değiştirebilmek de bir beceri.",
+    another: "Başka bir durumu dene", again: "Bunu baştan başlat", talk: "Biriyle konuşmak ister misin?",
+    yures: "Yeditepe Üniversitesi Psikolojik Danışmanlık ve Rehberlik Birimi (YURES) öğrencilerin yanında.", book: "YURES'ten randevu al",
+    yedam: ["Yeşilay Danışma Hattı (YEDAM): ", " — Türkiye'nin her yerinden ücretsiz."],
+    foot: "Yeditepe Üniversitesi — öğrenci sosyal sorumluluk kampanyası. Yalnızca anonim ziyaret sayısı tutulur; seçimlerin kaydedilmez." }
+};
+
 // ================= APP =================
 const view = document.getElementById("view");
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const CHAIR = '<svg viewBox="0 0 24 30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="6" y="2" width="12" height="12" rx="1.5"/><rect x="3" y="15" width="18" height="3.5" rx="1"/><path d="M5 18.5 4 28M19 18.5l1 10M9 18.5v5M15 18.5v5"/></svg>';
 
+// Language: ?lang=tr or ?lang=en, then the visitor's last choice, then English (the posters are in English).
+let lang = "en", t = UI.en, redraw = null;
+try { lang = localStorage.getItem("lang") || lang; } catch (e) {}
+lang = new URLSearchParams(location.search).get("lang") || lang;
+if (!UI[lang]) lang = "en";
+const scenes = () => lang === "tr" ? SCENARIOS_TR : SCENARIOS;
+// Support box, shown after a "yes"/"maybe" and on the final screen.
+const help = () => `<div class="help">
+  <h3>${esc(t.talk)}</h3>
+  <p>${esc(t.yures)}</p>
+  <a class="go" href="https://ogrencimerkezi.yeditepe.edu.tr/psikolojik-danismanlik-ve-rehberlik-birimi" target="_blank" rel="noopener">${esc(t.book)}</a>
+  <p>${esc(t.yedam[0])}<a href="tel:115">115</a>${esc(t.yedam[1])}</p>
+</div>`;
+
 let round = 0, slips = 0, deck = [];
 // Pick the scenario from the poster number: /1 … /5 (or ?s=1 … ?s=5). Anything else falls back to 1.
 const num = +(location.pathname.match(/^\/(\d)\/?$/) || [])[1] || parseInt(new URLSearchParams(location.search).get("s"), 10) || 1;
 let sc = Math.min(Math.max(num - 1, 0), SCENARIOS.length - 1);
-let ROUNDS = SCENARIOS[sc].rounds;
+let ROUNDS;
 function useScenario(i) {
-  sc = i; ROUNDS = SCENARIOS[sc].rounds;
-  document.getElementById("title").textContent = SCENARIOS[sc].name;
-  document.getElementById("sub").textContent = SCENARIOS[sc].tag + " · Interactive simulation";
+  sc = i;
+  const s = scenes()[sc];
+  ROUNDS = s.rounds;
+  document.getElementById("title").textContent = s.name;
+  document.getElementById("sub").textContent = s.tag;
   try { if (location.protocol.startsWith("http")) history.replaceState(null, "", "/" + (sc + 1)); } catch (e) {}
 }
+// Switch language and redraw the current screen, keeping the visitor's place.
+function setLang(l) {
+  lang = l; t = UI[l];
+  document.documentElement.lang = l;
+  document.getElementById("foot").textContent = t.foot;
+  document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === l));
+  useScenario(sc);
+  if (redraw) redraw();
+}
+document.querySelectorAll("[data-lang]").forEach(b => b.onclick = () => {
+  try { localStorage.setItem("lang", b.dataset.lang); } catch (e) {}
+  setLang(b.dataset.lang);
+});
 
 function nextStat() {
   if (!deck.length) {
     deck = STATS.map((_, i) => i);
     for (let i = deck.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [deck[i], deck[j]] = [deck[j], deck[i]]; }
   }
-  return STATS[deck.pop()];
+  return deck.pop();
 }
 
 function seats(n, hi, fill) {
@@ -243,58 +380,61 @@ function show(html) {
   scrollTo({top: 0, behavior: reduce ? "auto" : "smooth"});
 }
 
-const steps = () => `<div class="step" aria-label="Question ${round + 1} of ${ROUNDS.length}">${ROUNDS.map((_, i) => `<i class="${i <= round ? "on" : ""}"></i>`).join("")}</div>`;
+const steps = () => `<div class="step" role="img" aria-label="${esc(t.step(round + 1, ROUNDS.length))}">${ROUNDS.map((_, i) => `<i class="${i <= round ? "on" : ""}"></i>`).join("")}</div>`;
 
 function showRound() {
+  redraw = showRound;
   const r = ROUNDS[round];
   show(`<div>
     ${steps()}
     <p class="quote">${esc(r.say)}</p>
-    <p class="ask">What would you say?</p>
-    <div class="opts">${r.opts.map(([, t], i) => `<button class="opt" data-i="${i}">${esc(t)}</button>`).join("")}</div>
+    <p class="ask">${esc(t.ask)}</p>
+    <div class="opts">${r.opts.map(([, o], i) => `<button class="opt" data-i="${i}">${esc(o)}</button>`).join("")}</div>
   </div>`);
   view.querySelectorAll(".opt").forEach(b => b.onclick = () => {
     const kind = r.opts[+b.dataset.i][0];
     if (kind === "no") return advance();
     slips++;
-    showStat();
+    showStat(nextStat());
   });
 }
 
-function showStat() {
-  const s = nextStat();
+function showStat(id) {
+  redraw = () => showStat(id);
+  const s = STATS[id], [big, text, src] = lang === "tr" ? STATS_TR[id] : [s.big, s.text, s.src];
   show(`<div>
     <div class="stat">
       ${seats(s.seats, s.hi)}
-      <p class="big">${esc(s.big)}</p>
-      <p>${esc(s.text)}</p>
+      <p class="big">${esc(big)}</p>
+      <p>${esc(text)}</p>
       <hr>
-      <p class="k1">You don't have to say yes.</p>
-      <p class="k2">Don't become a statistic.</p>
-      <p class="src">Source: ${esc(s.src)}.</p>
+      <p class="k1">${esc(t.k1)}</p>
+      <p class="k2">${esc(t.k2)}</p>
+      <p class="src">${esc(t.src)}: ${esc(src)}.</p>
     </div>
-    <p class="lead">One decision does not determine your future. You can still reconsider your response.</p>
-    <button class="btn" id="practise">Practise saying no</button>
-    <div class="later">${HELP}</div>
-    <button class="link" data-restart>Restart the experience</button>
+    <p class="lead">${esc(t.lead)}</p>
+    <button class="btn" id="practise">${esc(t.practise)}</button>
+    <div class="later">${help()}</div>
+    <button class="link" data-restart>${esc(t.restart)}</button>
   </div>`);
-  document.getElementById("practise").onclick = showPractice;
+  document.getElementById("practise").onclick = () => showPractice();
 }
 
-function showPractice() {
+function showPractice(keep) {
+  redraw = () => showPractice({ v: pick()?.value, own: own.value });
   const list = ROUNDS[round].practice;
   show(`<div>
     ${steps()}
-    <h2>You don't owe anyone a yes.</h2>
-    <p class="hint">Practise a response that feels natural to you.</p>
+    <h2>${esc(t.h2)}</h2>
+    <p class="hint">${esc(t.hint)}</p>
     <div class="radios" role="radiogroup">
-      ${list.map((t, i) => `<label><input type="radio" name="r" value="${i}">${esc(t)}</label>`).join("")}
-      <label><input type="radio" name="r" value="own">Write my own</label>
+      ${list.map((o, i) => `<label><input type="radio" name="r" value="${i}">${esc(o)}</label>`).join("")}
+      <label><input type="radio" name="r" value="own">${esc(t.own)}</label>
     </div>
-    <textarea id="own" rows="2" maxlength="160" placeholder="Your reply…" hidden></textarea>
+    <textarea id="own" rows="2" maxlength="160" placeholder="${esc(t.ph)}" hidden></textarea>
     <p class="warn" id="warn" aria-live="polite"></p>
-    <button class="btn" id="send" disabled>Send my response</button>
-    <button class="link" data-restart>Restart the experience</button>
+    <button class="btn" id="send" disabled>${esc(t.send)}</button>
+    <button class="link" data-restart>${esc(t.restart)}</button>
   </div>`);
   const send = document.getElementById("send"), own = document.getElementById("own"), warn = document.getElementById("warn");
   const pick = () => view.querySelector("input[name=r]:checked");
@@ -306,10 +446,15 @@ function showPractice() {
   };
   view.querySelectorAll("input[name=r]").forEach(r => r.onchange = () => { update(); if (!own.hidden) own.focus(); });
   own.oninput = update;
+  if (keep) {
+    own.value = keep.own;
+    if (keep.v) view.querySelector(`input[value="${keep.v}"]`).checked = true;
+    update();
+  }
   send.onclick = () => {
     const v = pick();
     if (v.value === "own" && soundsLikeYes(own.value)) {
-      warn.textContent = "That still sounds like a yes. Try saying no — your way.";
+      warn.textContent = t.warn;
       return;
     }
     advance();
@@ -319,7 +464,7 @@ function showPractice() {
 function soundsLikeYes(t) {
   const w = t.toLocaleLowerCase("tr").replace(/’/g, "'").split(/[^\p{L}']+/u);
   const has = list => w.some(x => list.includes(x));
-  const no = has(["no","nope","not","never","don't","dont","won't","wont","can't","cant","pass","hayır","hayir","istemiyorum","yok","olmaz"]);
+  const no = has(["no","nope","not","never","don't","dont","won't","wont","can't","cant","pass","hayır","hayir","istemiyorum","istemem","denemem","denemiyorum","almam","almayayım","yapmam","yapmıyorum","değil","yok","olmaz"]);
   const yes = has(["yes","yeah","yep","ok","okay","sure","fine","in","maybe","evet","tamam","olur","belki"]);
   return yes && !no;
 }
@@ -331,21 +476,20 @@ function advance() {
 }
 
 function finish() {
-  const line = slips === 0
-    ? "Three times, under more pressure each time. That's how it goes in real life: the first no is rarely the last one you need."
-    : "You paused, rethought it and changed your answer. That counts. Reconsidering is a skill too.";
+  redraw = finish;
+  const line = slips === 0 ? t.clean : t.slipped;
   show(`<div>
     <div class="stat">
       ${seats(32, 1, true)}
-      <p class="big">You said no.</p>
+      <p class="big">${esc(t.said)}</p>
       <p>${esc(line)}</p>
       <hr>
-      <p class="k2">Your seat is still yours.</p>
+      <p class="k2">${esc(t.seat)}</p>
     </div>
-    <ul class="tips">${TIPS.map(([a, b]) => `<li><b>${esc(a)}</b>${esc(b)}</li>`).join("")}</ul>
-    ${HELP}
-    <button class="btn" id="another">Try another situation</button>
-    <button class="link" data-restart>Restart this one</button>
+    <ul class="tips">${(lang === "tr" ? TIPS_TR : TIPS).map(([a, b]) => `<li><b>${esc(a)}</b>${esc(b)}</li>`).join("")}</ul>
+    ${help()}
+    <button class="btn" id="another">${esc(t.another)}</button>
+    <button class="link" data-restart>${esc(t.again)}</button>
   </div>`);
   document.getElementById("another").onclick = () => { useScenario((sc + 1) % SCENARIOS.length); restart(); };
 }
@@ -355,7 +499,7 @@ function restart() {
   showRound();
 }
 
-useScenario(sc);
+setLang(lang);
 showRound();
 }
 </script>
